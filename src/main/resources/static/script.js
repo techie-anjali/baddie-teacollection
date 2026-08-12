@@ -139,50 +139,47 @@ const teaFeed =
 const API_URL = "/api/tea";
 
 
+
+
 /* =========================================================
-   TIME AGO
+   TIME AGO (TIMEZONE FIXED)
    ========================================================= */
 
 function timeAgo(dateString) {
 
-    const timestamp = new Date(dateString).getTime();
+    if (!dateString) return "just now";
 
-    const seconds =
-        Math.floor(
-            (Date.now() - timestamp) / 1000
-        );
+    // Ensure UTC interpretation if backend returns ISO string without timezone indicator
+    let formattedDateString = dateString;
+    if (typeof dateString === 'string' && !dateString.endsWith('Z') && !dateString.includes('+')) {
+        formattedDateString += 'Z';
+    }
 
+    const timestamp = new Date(formattedDateString).getTime();
 
+    const seconds = Math.floor((Date.now() - timestamp) / 1000);
+
+    // If clock skew makes it slightly negative, treat as just now
     if (seconds < 60) {
         return "just now";
     }
 
-
-    const minutes =
-        Math.floor(seconds / 60);
-
+    const minutes = Math.floor(seconds / 60);
 
     if (minutes < 60) {
         return `${minutes}m ago`;
     }
 
-
-    const hours =
-        Math.floor(minutes / 60);
-
+    const hours = Math.floor(minutes / 60);
 
     if (hours < 24) {
         return `${hours}h ago`;
     }
 
-
-    const days =
-        Math.floor(hours / 24);
-
+    const days = Math.floor(hours / 24);
 
     return `${days}d ago`;
 }
-
 
 /* =========================================================
    LOAD TEA FROM MYSQL (GET /api/tea)
