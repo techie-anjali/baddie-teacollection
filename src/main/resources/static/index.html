@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Baddie Era</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="scene" aria-hidden="true"></div>
+
+<!-- Top Navigation -->
+<div class="topbar">
+
+    <div class="clock mono" id="clock">
+        --:--
+    </div>
+
+    <div class="online mono">
+        <span class="dot"></span>
+        <span id="onboard">--</span> online
+    </div>
+
+    <div class="links mono">
+        <a
+                id="spotifyLink"
+                href="https://open.spotify.com/playlist/3HQpVktrUwu6ZZRMwXE5sf"
+                target="_blank"
+                rel="noopener">
+            Spotify ↗
+        </a>
+
+        <a
+                id="ytLink"
+                href="https://music.youtube.com/"
+                target="_blank"
+                rel="noopener">
+            YT Music ↗
+        </a>
+    </div>
+
+</div>
+
+
+<!-- Hero Section -->
+<div class="hero">
+
+
+
+    <h1 class="display">
+        BADDIE ERA
+    </h1>
+
+    <p>
+        pre-game playlist · full glam, no skips
+    </p>
+
+</div>
+
+
+<!-- Spotify Player -->
+<div class="spotify-player-wrap">
+
+    <iframe
+            title="Spotify playlist"
+            src="https://open.spotify.com/embed/playlist/3HQpVktrUwu6ZZRMwXE5sf?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+    </iframe>
+
+</div>
+
+
+<!-- Spill The Tea Button -->
+<button
+        class="tea-fab"
+        id="teaFab">
+    ☕
+</button>
+
+
+<!-- Spill The Tea Overlay -->
+<div
+        class="tea-overlay"
+        id="teaOverlay">
+
+    <div class="tea-modal">
+
+        <button
+                class="tea-close"
+                id="teaClose">
+            ×
+        </button>
+
+        <h2>
+            SPILL THE TEA
+        </h2>
+
+        <p>
+            anonymously drop your tea 💅
+        </p>
+
+        <textarea
+                id="teaInput"
+                placeholder="Tell us everything...">
+      </textarea>
+
+        <button
+                id="teaSubmit">
+            POST TEA
+        </button>
+
+        <div
+                id="teaFeed"
+                class="tea-feed">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- External JavaScript -->
+<!-- External JavaScript -->
+<script src="script.js?v=2"></script>
+
+</body>
+</html>
